@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خمار وطرحة | Khimar &amp; Tarha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، راقٍ، دافئ — صوت محل بيعرف عميلته بالاسم
+   IDEA: بوتيك أقمشة — رفوف وأقواس، وكل قطعة معروضة كأنها على مانيكان
+   PICTURE: مشهد أقواس بنفسجية عليها خمار وعباية ودريس، وصور منتجات مرسومة بلون القطعة الفعلي
+   COLOUR and TYPE: بنفسجي عميق مسيطر، بيج فاتح وأبيض، لمسة ذهبي باهت؛ El Messiri للعناوين وTajawal للنص
+   LAYOUT: هيدر ثابت، بانر عريض، شبكات منتجات بصور كبيرة، صفحة منتج بمعرض صور وجدول مقاسات، دفع على خطوات */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16111d);--beige:light-dark(#f6f0e7,#211a2a);--card:light-dark(#fff,#1d1725);
+--ink:light-dark(#2a2233,#efe9f4);--mute:light-dark(#6f6579,#b7aec2);--line:light-dark(#e8e0d6,#342b40);
+--p:light-dark(#5b3a8c,#b896e6);--pd:light-dark(#3f2566,#d5c0f2);--pl:light-dark(#efe7f8,#2c2140);
+--on-p:light-dark(#fff,#1a1222);--gold:#b8955a;--ok:light-dark(#2f7a52,#7fd1a3);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",Tajawal,serif;line-height:1.2;margin:0 0 .4em;text-wrap:balance;color:var(--pd)}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:19px}
+a{color:var(--p)}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,64px) 0}.beige{background:var(--beige)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--p);background:var(--p);color:var(--on-p);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--p)}.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:14px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;margin-inline-end:auto}
+.logo b{font:700 24px "El Messiri",serif;color:var(--p)}.logo span{font-size:12px;color:var(--mute);letter-spacing:.5px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500}
+nav.main a.on,nav.main a:hover{background:var(--pl);color:var(--pd)}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;text-decoration:none;color:var(--pd)}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--p);color:var(--on-p);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.badge[hidden]{display:none}.menu-btn{display:none}
+@media(max-width:860px){nav.main{display:none;position:absolute;top:68px;inset-inline:0;background:var(--bg);flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}.menu-btn{display:grid}}
+/* hero */
+.hero{background:var(--beige);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;min-height:min(78vh,620px);padding-block:32px}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:30em;margin:0 0 24px}
+.eyebrow{display:inline-block;background:var(--pl);color:var(--pd);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.hero-art{aspect-ratio:6/5;width:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:center}.hero p.lead{margin-inline:auto}.hero-art{order:-1;max-width:460px;margin:auto}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .2s}
+.cat:hover{box-shadow:0 10px 30px -14px color-mix(in srgb,var(--p) 50%,transparent)}
+.cat .ph{aspect-ratio:1;background:var(--pl)}.cat b{display:block;padding:10px 12px;font-family:"El Messiri";font-size:18px;color:var(--pd);text-align:center}
+@media(max-width:860px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec-hd{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sec-hd h2{margin:0}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pc{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.pc .ph{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--beige)}
+.pc .ph svg{width:100%;height:100%;transition:transform .5s}
+.pc:hover .ph svg{transform:scale(1.04)}
+.pc h3{font-size:17px;margin:10px 0 2px;color:var(--ink)}
+.price{font-weight:700;color:var(--pd);white-space:nowrap}.old{color:var(--mute);text-decoration:line-through;font-weight:400;font-size:14px;margin-inline-start:6px;white-space:nowrap}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--p);color:var(--on-p);font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.new{background:var(--card);color:var(--pd);border:1px solid var(--line)}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
+.offer-band{background:var(--p);color:var(--on-p);border-radius:24px;padding:clamp(22px,4vw,40px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.offer-band h2{color:var(--on-p);margin:0}.offer-band .btn{background:var(--on-p);color:var(--p);border-color:var(--on-p)}
+/* shop */
+.shop{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.filters{position:sticky;top:84px;background:var(--beige);border-radius:20px;padding:18px}
+.filters h3{margin:14px 0 8px;font-size:16px}.filters h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip.on{background:var(--p);border-color:var(--p);color:var(--on-p)}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 2.5px var(--p)}
+input[type=range]{width:100%;accent-color:var(--p)}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+select,input[type=text],input[type=tel],textarea{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px;width:100%}
+.filter-toggle{display:none}
+@media(max-width:860px){.shop{grid-template-columns:1fr}.filters{position:static;display:none}.filters.open{display:block}.filter-toggle{display:inline-flex}}
+.empty{text-align:center;padding:48px 16px;background:var(--beige);border-radius:20px}
+/* product page */
+.crumbs{font-size:14px;color:var(--mute);margin:18px 0}.crumbs a{text-decoration:none}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:820px){.pd{grid-template-columns:1fr;gap:20px}}
+.gal-main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;background:var(--beige);scrollbar-width:none}
+.gal-main::-webkit-scrollbar{display:none}
+.gal-main>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5}.gal-main svg{width:100%;height:100%}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs button{width:76px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--beige);cursor:pointer}
+.thumbs button.on{border-color:var(--p)}.thumbs svg{width:100%;height:100%}
+.gal-wrap{position:relative}
+.gal-nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--card) 85%,transparent);cursor:pointer;font-size:22px;color:var(--pd)}
+.gal-nav.prev{right:10px}.gal-nav.next{left:10px}
+.opt{margin:18px 0}.opt>b{display:block;margin-bottom:8px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:14px 0;padding:14px;background:var(--beige);border-radius:14px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:var(--card);cursor:pointer;font-size:20px}.qty span{min-width:36px;text-align:center;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--pl);color:var(--pd);font-weight:700}
+.scroll{overflow-x:auto}
+details.box{border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:12px}
+details.box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--pd)}
+.hint{font-size:14px;color:var(--err);min-height:1.4em}
+/* cart & checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.co{grid-template-columns:1fr}}
+.line{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--beige)}
+.line h3{font-size:16px;margin:0;color:var(--ink)}
+.rm{border:0;background:none;color:var(--mute);cursor:pointer;text-decoration:underline;font-size:14px;min-height:36px}
+.summary{background:var(--beige);border-radius:20px;padding:20px;position:sticky;top:84px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0}.row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:19px;font-weight:700;color:var(--pd)}
+.steps{display:flex;gap:6px;margin:8px 0 24px;counter-reset:s;flex-wrap:wrap}
+.steps li{list-style:none;flex:1 1 120px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mute);font-size:15px;padding-bottom:8px;border-bottom:3px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);flex:none}
+.steps li.on{color:var(--pd);border-color:var(--p)}.steps li.on::before{background:var(--p);color:var(--on-p)}
+.steps li.done::before{content:"✓";background:var(--pl);color:var(--pd)}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.radio{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--p);background:var(--pl)}
+.radio input{accent-color:var(--p);width:20px;height:20px;margin-top:3px}
+.done-card{text-align:center;max-width:620px;margin:0 auto;background:var(--beige);border-radius:24px;padding:clamp(24px,5vw,44px)}
+/* pages */
+.prose{max-width:760px}.prose p,.prose li{font-size:17px}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.branch{background:var(--beige);border-radius:20px;padding:22px}
+.branch h3{margin-bottom:6px}
+footer{background:var(--pd);color:light-dark(#efe7f8,#1a1222);padding:40px 0 24px;margin-top:40px}
+footer a{color:inherit;text-decoration:none}footer h3{color:inherit;font-size:17px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:0 18px 0 14px;min-height:52px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);background:var(--pd);color:var(--on-p);padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.view{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#home"><b>خمار وطرحة</b><span>Khimar &amp; Tarha</span></a>
+    <nav class="main" id="nav">
+      <a href="#home">الرئيسية</a><a href="#shop">المتجر</a><a href="#offers">العروض</a>
+      <a href="#about">عن خمار وطرحة</a><a href="#shipping">الشحن والطلب</a><a href="#contact">تواصل معنا</a>
+    </nav>
+    <a class="icon-btn" href="#cart" aria-label="سلة المشتريات">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="cartCount" hidden>0</span>
+    </a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>خمار وطرحة</h3><p class="small">أناقة محتشمة لكل يوم. خمارات وطرح ونقابات وعبايات ودريسات بخامات مختارة وقصّات مريحة.</p></div>
+      <div><h3>تسوّقي</h3><ul><li><a href="#shop-khimar">الخمارات</a></li><li><a href="#shop-niqab">النقابات</a></li><li><a href="#shop-tarha">الطرح</a></li><li><a href="#shop-abaya">العبايات</a></li><li><a href="#shop-dress">الدريسات</a></li></ul></div>
+      <div><h3>مساعدة</h3><ul><li><a href="#shipping">الشحن وسياسة الطلب</a></li><li><a href="#contact">تواصل معنا</a></li><li><a href="#about">عن خمار وطرحة</a></li></ul></div>
+      <div><h3>فروعنا</h3><ul><li>فرع مدينة نصر — القاهرة</li><li>فرع الهرم — الجيزة</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:28px;opacity:.75">© 2026 خمار وطرحة. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="تواصلي معنا على واتساب">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z" fill="#fff" stroke="none"/></svg>
+  واتساب
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ====== إعدادات المتجر — عدّلها ببيانات البراند الحقيقية ====== */
+const CONFIG = {
+  whatsapp: '201000000000',          // رقم الواتساب بالصيغة الدولية بدون + (مثال: 2010xxxxxxxx)
+  phoneDisplay: '0100 000 0000',
+  shipping: { cairoGiza: 60, other: 85, freeOver: 2000 },
+  branches: [
+    { name: 'فرع مدينة نصر', city: 'القاهرة', address: 'مدينة نصر، القاهرة — اكتب العنوان التفصيلي هنا', hours: 'يوميًا من 12 ظهرًا حتى 11 مساءً', phone: '0100 000 0000' },
+    { name: 'فرع الهرم', city: 'الجيزة', address: 'شارع الهرم، الجيزة — اكتب العنوان التفصيلي هنا', hours: 'يوميًا من 12 ظهرًا حتى 11 مساءً', phone: '0100 000 0000' }
+  ]
+};
+
+const CATS = [
+  { id: 'khimar', name: 'الخمارات' }, { id: 'niqab', name: 'النقابات' }, { id: 'tarha', name: 'الطرح' },
+  { id: 'abaya', name: 'العبايات' }, { id: 'dress', name: 'الدريسات' }
+];
+const C = { // ألوان الأقمشة
+  black: ['أسود', '#1f1b22'], plum: ['بنفسجي', '#5b3a8c'], lilac: ['ليلكي', '#b9a2d6'], beige: ['بيج', '#d9c4a5'],
+  mocha: ['موكا', '#8a6a55'], olive: ['زيتي', '#6f7350'], navy: ['كحلي', '#27304f'], rose: ['روز', '#d8a7a7'],
+  grey: ['رمادي', '#8d8a92'], offwhite: ['أوف وايت', '#efe8dc'], wine: ['نبيتي', '#6e2737'], sage: ['أخضر مطفي', '#93a38c']
+};
+const DRESS_CHART = { head: ['المقاس', 'الصدر (سم)', 'الوسط (سم)', 'الطول (سم)', 'الوزن المناسب'],
+  rows: [['S', '96', '80', '140', '50–60 كجم'], ['M', '102', '86', '142', '60–70 كجم'], ['L', '108', '92', '144', '70–80 كجم'], ['XL', '116', '100', '146', '80–90 كجم'], ['XXL', '124', '108', '148', '90–100 كجم']] };
+const ABAYA_CHART = { head: ['المقاس', 'عرض الصدر (سم)', 'طول العباية (سم)', 'طول القامة المناسب'],
+  rows: [['M', '110', '138', '150–158 سم'], ['L', '118', '143', '158–165 سم'], ['XL', '126', '148', '165–172 سم']] };
+
+const P = [
+  { id: 'k1', cat: 'khimar', name: 'خمار سدال بطبقتين', price: 650, material: 'كريب جورجيت مطفي', colors: ['black', 'plum', 'mocha', 'navy'], sizes: ['طول 90 سم', 'طول 110 سم', 'طول 130 سم'], isNew: true,
+    lengths: [['طول 90 سم', 'يغطي حتى منتصف الذراع'], ['طول 110 سم', 'يغطي حتى الركبة تقريبًا'], ['طول 130 سم', 'يغطي حتى منتصف الساق']], desc: 'خمار بطبقتين بقصّة دائرية واسعة، الطبقة الداخلية بتثبّت والخارجية بتنسدل بنعومة. مناسب لليوم كله.' },
+  { id: 'k2', cat: 'khimar', name: 'خمار فرنساوي كريب', price: 520, material: 'كريب فرنساوي', colors: ['black', 'beige', 'grey', 'lilac'], sizes: ['طول 80 سم', 'طول 100 سم'],
+    lengths: [['طول 80 سم', 'يغطي الصدر والكتفين'], ['طول 100 سم', 'يغطي حتى الوسط']], desc: 'خمار طبقة واحدة بخامة فرنساوي خفيفة ما بتتكرمش، بفتحة وجه مريحة.' },
+  { id: 'k3', cat: 'khimar', name: 'خمار ليكرا قصير', price: 380, old: 450, material: 'ليكرا مطفية', colors: ['black', 'navy', 'olive'], sizes: ['طول 60 سم', 'طول 75 سم'],
+    lengths: [['طول 60 سم', 'يغطي الصدر — عملي للحركة'], ['طول 75 سم', 'يغطي حتى أسفل الصدر']], desc: 'خمار عملي للجامعة والشغل، خامة مرنة بتلبس بسرعة وما بتحتاجش دبابيس.' },
+  { id: 'n1', cat: 'niqab', name: 'نقاب ثلاث طبقات شيفون', price: 220, material: 'شيفون', colors: ['black', 'navy'], sizes: ['مقاس واحد'], isNew: true, desc: 'نقاب بثلاث طبقات شيفون خفيفة مع ربطة خلفية مريحة وفتحة عيون واسعة.' },
+  { id: 'n2', cat: 'niqab', name: 'نقاب بالربطة', price: 180, material: 'كريب', colors: ['black', 'mocha', 'grey'], sizes: ['مقاس واحد'], desc: 'نقاب طبقة واحدة بربطة قابلة للتعديل، مناسب للاستخدام اليومي.' },
+  { id: 't1', cat: 'tarha', name: 'طرحة شيفون جورجيت', price: 190, old: 230, material: 'شيفون جورجيت', colors: ['rose', 'lilac', 'beige', 'offwhite', 'sage'], sizes: ['مقاس واحد'], dims: '180 × 70 سم', desc: 'طرحة شيفون جورجيت ناعمة بلفّات سهلة، بتديكي إطلالة خفيفة وأنيقة.' },
+  { id: 't2', cat: 'tarha', name: 'طرحة قطن مودال', price: 240, material: 'قطن مودال', colors: ['black', 'mocha', 'grey', 'wine'], sizes: ['مقاس واحد'], isNew: true, dims: '180 × 75 سم', desc: 'طرحة مودال قطنية بتمسك على الرأس من غير ما تزحلق، مثالية للشتا.' },
+  { id: 't3', cat: 'tarha', name: 'طرحة ساتان لامعة', price: 260, material: 'ساتان حرير صناعي', colors: ['plum', 'wine', 'offwhite', 'navy'], sizes: ['مقاس واحد'], dims: '170 × 70 سم', desc: 'طرحة ساتان بلمعة هادية للمناسبات والسهرات.' },
+  { id: 'a1', cat: 'abaya', name: 'عباية كريب بأكمام واسعة', price: 1450, material: 'كريب ملكي', colors: ['black', 'navy', 'mocha'], sizes: ['M', 'L', 'XL'], isNew: true, desc: 'عباية بقصّة واسعة وأكمام فراشة، خامة تقيلة بتنزل بانسيابية.' },
+  { id: 'a2', cat: 'abaya', name: 'عباية كتان مطرزة', price: 1750, old: 1490, material: 'كتان مخلوط', colors: ['beige', 'olive', 'offwhite'], sizes: ['M', 'L', 'XL'], desc: 'عباية كتان بتطريز يدوي هادئ على الأكمام، خفيفة ومناسبة للخروج.' },
+  { id: 'a3', cat: 'abaya', name: 'عباية مفتوحة بحزام', price: 1300, material: 'كريب سوفت', colors: ['black', 'plum', 'grey'], sizes: ['M', 'L', 'XL'], desc: 'عباية مفتوحة من الأمام بحزام قماش، تتلبس فوق دريس أو بنطلون واسع.' },
+  { id: 'd1', cat: 'dress', name: 'دريس كتان بكسرات', price: 1100, material: 'كتان', colors: ['sage', 'beige', 'lilac'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], isNew: true, desc: 'دريس كتان بكسرات من الصدر وأكمام طويلة بأستيك، مريح طول اليوم.' },
+  { id: 'd2', cat: 'dress', name: 'دريس شيفون مبطّن', price: 1350, old: 1150, material: 'شيفون ببطانة ساتان', colors: ['plum', 'rose', 'navy'], sizes: ['S', 'M', 'L', 'XL'], desc: 'دريس سواريه مبطّن بالكامل بطبقات شيفون واسعة، للمناسبات والخطوبات.' },
+  { id: 'd3', cat: 'dress', name: 'دريس قطن يومي', price: 890, material: 'قطن مصري', colors: ['grey', 'black', 'wine', 'olive'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], desc: 'دريس قطن بقصّة A مستقيمة وجيوب جانبية، للمشاوير اليومية.' }
+];
+P.forEach(p => { if (p.old && p.old < p.price) { const t = p.old; p.old = p.price; p.price = t; } }); // السعر الأقل هو سعر العرض
+const priceMax = Math.ceil(Math.max(...P.map(p => p.price)) / 100) * 100;
+
+/* ====== أدوات ====== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const egp = n => n.toLocaleString('en-US') + ' ج.م';
+const catName = id => (CATS.find(c => c.id === id) || {}).name || '';
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let cart = store.get('kt-cart', []);
+let order = store.get('kt-order', { name: '', phone: '', gov: 'القاهرة', city: '', address: '', notes: '', pay: 'cod' });
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); };
+const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+$('#waBtn').href = waLink('السلام عليكم، عندي استفسار عن منتجات خمار وطرحة');
+
+/* ====== رسم صور المنتجات (SVG بلون القطعة) — استبدلها بصور حقيقية لاحقًا ====== */
+let gid = 0;
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const m = v => Math.max(0, Math.min(255, Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)));
+  return '#' + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+const SHAPES = {
+  khimar: 'M150 58C121 58 104 82 104 110c0 14 4 25 10 32C78 172 54 236 44 352h212c-10-116-34-180-70-210 6-7 10-18 10-32 0-28-17-52-46-52z',
+  niqab: 'M150 58C121 58 104 82 104 110c0 14 4 25 10 32C88 160 72 200 66 262h168c-6-62-22-102-48-120 6-7 10-18 10-32 0-28-17-52-46-52z',
+  tarha: 'M70 70h160c10 0 16 8 14 18L222 330c-2 10-10 16-20 16H98c-10 0-18-6-20-16L56 88c-2-10 4-18 14-18z',
+  abaya: 'M150 62c-14 0-24 6-28 14L86 92 30 220l34 14 30-64-6 182h124l-6-182 30 64 34-14-56-128-36-16c-4-8-14-14-28-14z',
+  dress: 'M128 64c4 12 12 18 22 18s18-6 22-18l26 10 22 90-24 6-14-48c0 30 4 52 10 70l44 162H62l44-162c6-18 10-40 10-70l-14 48-24-6 22-90 26-10z'
+};
+function art(cat, hex, view) {
+  const id = 'g' + (++gid), lt = shade(hex, .28), dk = shade(hex, -.35), bg = view === 1 ? hex : '#f3ece2';
+  const hanger = (cat === 'abaya' || cat === 'dress') ? '<path d="M150 30v-8a8 8 0 1 1 8 8M150 30l-40 30h80z" fill="none" stroke="#a8998a" stroke-width="3"/>' : '';
+  const face = (cat === 'khimar' || cat === 'niqab') ? `<ellipse cx="150" cy="112" rx="25" ry="31" fill="#ead7c3"/>` + (cat === 'niqab' ? `<path d="M124 110q26 12 52 0v40q-26 22-52 0z" fill="${dk}"/><rect x="128" y="100" width="44" height="9" rx="4" fill="#ead7c3"/>` : '') : '';
+  const folds = [-1, 0, 1].map(i => `<path d="M${150 + i * 40} ${cat === 'tarha' ? 90 : 170}q${i * 6} 90 ${i * 14} 175" stroke="${dk}" stroke-opacity=".35" stroke-width="3" fill="none"/>`).join('');
+  const fringe = cat === 'tarha' ? Array.from({ length: 13 }, (_, i) => `<path d="M${98 + i * 8.6} 346v12" stroke="${dk}" stroke-width="2"/>`).join('') : '';
+  const garment = `<path d="${SHAPES[cat]}" fill="url(#${id}f)"/>${folds}${fringe}${face}<path d="${SHAPES[cat]}" fill="url(#${id}l)"/>`;
+  const defs = `<defs><linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".45" stop-color="${hex}"/><stop offset=".7" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
+  <linearGradient id="${id}l" y2="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient>
+  <pattern id="${id}w" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v6" stroke="${lt}" stroke-opacity=".35" stroke-width="1.4"/></pattern>
+  <radialGradient id="${id}r" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>`;
+  let body;
+  if (view === 1) body = `<rect width="300" height="400" fill="url(#${id}w)"/>${[0, 1, 2, 3].map(i => `<path d="M${-20 + i * 95} 0q60 200 0 400" stroke="${dk}" stroke-opacity=".25" stroke-width="22" fill="none"/>`).join('')}<rect width="300" height="400" fill="url(#${id}r)"/>`;
+  else if (view === 2) body = `<ellipse cx="150" cy="380" rx="120" ry="10" fill="#000" opacity=".08"/><g transform="translate(-150 -120) scale(2)">${garment}</g>`;
+  else body = `<rect x="0" y="300" width="300" height="100" fill="#ebe2d5"/><ellipse cx="150" cy="356" rx="100" ry="9" fill="#000" opacity=".1"/>${hanger}${garment}`;
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صورة توضيحية"><rect width="300" height="400" fill="${bg}"/>${defs}${body}</svg>`;
+}
+const VIEW_NAMES = ['القطعة كاملة', 'الخامة عن قرب', 'تفاصيل القصّة'];
+
+function heroArt() {
+  const arch = (x, w, c) => `<path d="M${x} 480V${200}a${w / 2} ${w / 2} 0 0 1 ${w} 0V480z" fill="${c}"/>`;
+  const g = (cat, hex, tx, s) => `<g transform="translate(${tx} ${480 - 400 * s}) scale(${s})">${art(cat, hex, 0).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<rect width="300" height="400"[^>]*\/>/, '').replace(/<rect x="0" y="300"[^>]*\/>/, '')}</g>`;
+  return `<svg class="hero-art" viewBox="0 0 600 500" role="img" aria-label="أحدث كولكشن خمار وطرحة">
+  ${arch(30, 170, '#e7dcf3')}${arch(215, 170, '#5b3a8c')}${arch(400, 170, '#efe4d4')}
+  <rect x="0" y="470" width="600" height="30" fill="#e6d9c6"/>
+  ${g('khimar', '#3f2566', 22, .62)}${g('abaya', '#d9c4a5', 205, .66)}${g('dress', '#b9a2d6', 392, .62)}
+  <circle cx="300" cy="120" r="5" fill="#b8955a"/></svg>`;
+}
+
+/* ====== مكونات ====== */
+const card = p => `<a class="pc" href="#p-${p.id}">
+  <div class="ph">${art(p.cat, C[p.colors[0]][1], 0)}</div>
+  ${p.old ? `<span class="tag">خصم ${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.isNew ? '<span class="tag new">جديد</span>' : ''}
+  <h3>${esc(p.name)}</h3>
+  <div><span class="price">${egp(p.price)}</span>${p.old ? `<span class="old">${egp(p.old)}</span>` : ''}</div>
+  <div class="dots" aria-label="الألوان المتاحة">${p.colors.map(c => `<i style="background:${C[c][1]}" title="${C[c][0]}"></i>`).join('')}</div></a>`;
+const cartQty = () => cart.reduce((s, l) => s + l.q, 0);
+const subtotal = () => cart.reduce((s, l) => s + (P.find(p => p.id === l.id)?.price || 0) * l.q, 0);
+const shipFee = () => { const st = subtotal(); if (!st) return 0; if (st >= CONFIG.shipping.freeOver) return 0; return ['القاهرة', 'الجيزة'].includes(order.gov) ? CONFIG.shipping.cairoGiza : CONFIG.shipping.other; };
+function saveCart() { store.set('kt-cart', cart); const n = cartQty(), b = $('#cartCount'); b.textContent = n; b.hidden = !n; }
+const GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'الدقهلية', 'الغربية', 'المنوفية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'مطروح', 'شمال سيناء', 'جنوب سيناء', 'الوادي الجديد'];
+
+/* ====== الصفحات ====== */
+const V = {};
+V.home = () => `
+<section class="hero"><div class="wrap">
+  <div><span class="eyebrow">كولكشن شتاء 2026</span><h1>أناقة محتشمة لكل يوم</h1>
+  <p class="lead">خمارات وطرح وعبايات ودريسات بخامات مختارة بعناية وقصّات واسعة مريحة، من مصر لكل بنت بتحب تكون أنيقة ومحتشمة.</p>
+  <a class="btn" href="#shop">تسوّقي الآن</a> <a class="btn ghost" href="#offers">العروض السارية</a></div>
+  ${heroArt()}
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-hd"><h2>تسوّقي حسب القسم</h2></div>
+  <div class="cats">${CATS.map(c => { const p = P.find(x => x.cat === c.id); return `<a class="cat" href="#shop-${c.id}"><div class="ph">${art(c.id, C[p.colors[0]][1], 0)}</div><b>${c.name}</b></a>`; }).join('')}</div>
+</div></section>
+<section class="band beige"><div class="wrap">
+  <div class="sec-hd"><h2>وصل حديثًا</h2><a href="#shop">عرض كل المنتجات ←</a></div>
+  <div class="grid">${P.filter(p => p.isNew).map(card).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="offer-band"><div><h2>عروض سارية لفترة محدودة</h2><p style="margin:4px 0 0">خصومات على مختارات من الطرح والعبايات والدريسات، وشحن مجاني للطلبات فوق ${egp(CONFIG.shipping.freeOver)}.</p></div><a class="btn" href="#offers">شوفي العروض</a></div>
+  <div class="grid">${P.filter(p => p.old).map(card).join('')}</div>
+</div></section>`;
+
+let F = { cat: '', color: '', size: '', max: priceMax, sort: 'new', offers: false };
+function shopView() {
+  let list = P.filter(p => (!F.cat || p.cat === F.cat) && (!F.color || p.colors.includes(F.color)) && (!F.size || p.sizes.includes(F.size)) && p.price <= F.max && (!F.offers || p.old));
+  if (F.sort === 'low') list.sort((a, b) => a.price - b.price); else if (F.sort === 'high') list.sort((a, b) => b.price - a.price); else list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+  const pool = P.filter(p => !F.cat || p.cat === F.cat);
+  const sizes = [...new Set(pool.flatMap(p => p.sizes))], colors = [...new Set(pool.flatMap(p => p.colors))];
+  const title = F.offers ? 'العروض السارية' : F.cat ? catName(F.cat) : 'كل المنتجات';
+  return `<section class="band"><div class="wrap">
+  <div class="crumbs"><a href="#home">الرئيسية</a> / ${title}</div>
+  <div class="shop">
+   <aside class="filters" id="filters">
+    <h3>القسم</h3><div class="chips"><button class="chip ${!F.cat ? 'on' : ''}" data-f="cat" data-v="">الكل</button>${CATS.map(c => `<button class="chip ${F.cat === c.id ? 'on' : ''}" data-f="cat" data-v="${c.id}">${c.name}</button>`).join('')}</div>
+    <h3>اللون</h3><div class="chips">${colors.map(c => `<button class="sw ${F.color === c ? 'on' : ''}" style="background:${C[c][1]}" data-f="color" data-v="${c}" title="${C[c][0]}" aria-label="${C[c][0]}" aria-pressed="${F.color === c}"></button>`).join('')}</div>
+    <h3>المقاس / الطول</h3><div class="chips">${sizes.map(s => `<button class="chip ${F.size === s ? 'on' : ''}" data-f="size" data-v="${s}">${s}</button>`).join('')}</div>
+    <h3>السعر حتى: <span class="price" id="maxLbl">${egp(F.max)}</span></h3>
+    <input type="range" id="maxRange" min="100" max="${priceMax}" step="50" value="${F.max}" aria-label="أقصى سعر">
+    <h3>العروض</h3><label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" id="offChk" ${F.offers ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--p)"> المنتجات المخفّضة فقط</label>
+    <button class="btn ghost block" id="resetF" style="margin-top:12px">مسح الفلاتر</button>
+   </aside>
+   <div>
+    <div class="tools"><h1 style="font-size:30px;margin:0">${title} <span class="mute small">(${list.length} منتج)</span></h1>
+     <div style="display:flex;gap:8px;align-items:center"><button class="btn ghost filter-toggle" id="fToggle">الفلاتر</button>
+     <select id="sort" aria-label="ترتيب" style="width:auto"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select></div></div>
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><h3>مفيش منتجات بالاختيارات دي</h3><p class="mute">جرّبي تغيّري اللون أو المقاس أو ترفعي حد السعر.</p><button class="btn" id="resetF2">مسح الفلاتر</button></div>`}
+   </div></div></div></section>`;
+}
+function bindShop() {
+  $('#sort').value = F.sort;
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const k = b.dataset.f, v = b.dataset.v; F[k] = F[k] === v && k !== 'cat' ? '' : v; if (k === 'cat') { F.size = ''; F.color = ''; } rerender(); });
+  $('#maxRange').oninput = e => { $('#maxLbl').textContent = egp(+e.target.value); };
+  $('#maxRange').onchange = e => { F.max = +e.target.value; rerender(); };
+  $('#offChk').onchange = e => { F.offers = e.target.checked; rerender(); };
+  $('#sort').onchange = e => { F.sort = e.target.value; rerender(); };
+  const reset = () => { F = { cat: F.cat, color: '', size: '', max: priceMax, sort: 'new', offers: false }; rerender(); };
+  $('#resetF').onclick = reset; if ($('#resetF2')) $('#resetF2').onclick = reset;
+  $('#fToggle').onclick = () => $('#filters').classList.toggle('open');
+}
+const rerender = () => { const open = $('#filters')?.classList.contains('open'); $('#app').innerHTML = shopView(); if (open) $('#filters').classList.add('open'); bindShop(); };
+
+let sel = {};
+function productView(p) {
+  sel = { color: p.colors[0], size: p.sizes.length === 1 ? p.sizes[0] : '', q: 1 };
+  const chart = p.cat === 'dress' ? DRESS_CHART : p.cat === 'abaya' ? ABAYA_CHART : null;
+  const table = t => `<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const related = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  return `<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="crumbs"><a href="#home">الرئيسية</a> / <a href="#shop-${p.cat}">${catName(p.cat)}</a> / ${esc(p.name)}</div>
+  <div class="pd">
+   <div class="gal-wrap"><div class="gal-main" id="gal" tabindex="0" aria-label="صور المنتج"></div>
+    <button class="gal-nav prev" id="gPrev" aria-label="الصورة السابقة">›</button><button class="gal-nav next" id="gNext" aria-label="الصورة التالية">‹</button>
+    <div class="thumbs" id="thumbs"></div><p class="small mute">الصور توضيحية بلون القطعة المختار.</p></div>
+   <div>
+    ${p.old ? `<span class="eyebrow">عرض ساري — وفّري ${egp(p.old - p.price)}</span>` : p.isNew ? '<span class="eyebrow">وصل حديثًا</span>' : ''}
+    <h1 style="font-size:clamp(28px,4vw,40px)">${esc(p.name)}</h1>
+    <div style="font-size:24px"><span class="price">${egp(p.price)}</span>${p.old ? `<span class="old" style="font-size:17px">${egp(p.old)}</span>` : ''}</div>
+    <p>${esc(p.desc)}</p>
+    <dl class="meta"><dt>الخامة</dt><dd>${esc(p.material)}</dd><dt>القسم</dt><dd>${catName(p.cat)}</dd>${p.dims ? `<dt>الأبعاد</dt><dd>${p.dims}</dd>` : ''}<dt>العناية</dt><dd>غسيل يدوي أو على البارد، كيّ على حرارة هادية</dd></dl>
+    <div class="opt"><b>اللون: <span id="colorName">${C[sel.color][0]}</span></b><div class="chips">${p.colors.map(c => `<button class="sw ${c === sel.color ? 'on' : ''}" data-color="${c}" style="background:${C[c][1]}" aria-label="${C[c][0]}" title="${C[c][0]}"></button>`).join('')}</div></div>
+    <div class="opt"><b>${p.cat === 'khimar' ? 'الطول' : 'المقاس'}</b><div class="chips">${p.sizes.map(s => `<button class="chip ${s === sel.size ? 'on' : ''}" data-size="${s}">${s}</button>`).join('')}</div></div>
+    <div class="opt" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+     <div class="qty"><button id="qPlus" aria-label="زيادة">+</button><span id="qVal">1</span><button id="qMinus" aria-label="تقليل">−</button></div>
+     <button class="btn" id="addBtn" style="flex:1">أضيفي للسلة</button></div>
+    <div class="hint" id="hint"></div>
+    <a class="btn ghost block" href="${waLink('عايزة أستفسر عن ' + p.name)}" target="_blank" rel="noopener">اسألي عن القطعة على واتساب</a>
+    ${chart ? `<details class="box" open><summary>جدول المقاسات</summary>${table(chart)}<p class="small mute">لو بين مقاسين اختاري الأكبر لقصّة أوسع.</p></details>` : ''}
+    ${p.lengths ? `<details class="box" open><summary>أطوال الخمار لهذا الموديل</summary>${table({ head: ['الطول', 'بيغطي لحد فين'], rows: p.lengths })}<p class="small mute">الطول مقاس من أعلى الرأس للطرف من الأمام.</p></details>` : ''}
+    <details class="box"><summary>الشحن والاستبدال</summary><p class="small">التوصيل خلال 2–5 أيام عمل. الاستبدال خلال 14 يوم بشرط إن القطعة بحالتها. <a href="#shipping">التفاصيل</a></p></details>
+   </div></div>
+  ${related.length ? `<div style="margin-top:48px"><div class="sec-hd"><h2>ممكن يعجبك كمان</h2></div><div class="grid">${related.map(card).join('')}</div></div>` : ''}
+  </div></section>`;
+}
+function bindProduct(p) {
+  const gal = $('#gal'), th = $('#thumbs');
+  const draw = () => { const hex = C[sel.color][1]; gal.innerHTML = [0, 1, 2].map(v => `<div aria-label="${VIEW_NAMES[v]}">${art(p.cat, hex, v)}</div>`).join('');
+    th.innerHTML = [0, 1, 2].map(v => `<button data-v="${v}" class="${v ? '' : 'on'}" aria-label="${VIEW_NAMES[v]}">${art(p.cat, hex, v)}</button>`).join('');
+    th.querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.v)); };
+  let cur = 0;
+  const go = i => { cur = (i + 3) % 3; gal.children[cur].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); th.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); };
+  gal.addEventListener('scroll', () => { const i = Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth); if (i !== cur && i < 3) { cur = i; th.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur)); } }, { passive: true });
+  gal.onkeydown = e => { if (e.key === 'ArrowLeft') go(cur + 1); if (e.key === 'ArrowRight') go(cur - 1); };
+  $('#gNext').onclick = () => go(cur + 1); $('#gPrev').onclick = () => go(cur - 1);
+  draw();
+  document.querySelectorAll('[data-color]').forEach(b => b.onclick = () => { sel.color = b.dataset.color; document.querySelectorAll('[data-color]').forEach(x => x.classList.toggle('on', x === b)); $('#colorName').textContent = C[sel.color][0]; draw(); cur = 0; });
+  document.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { sel.size = b.dataset.size; document.querySelectorAll('[data-size]').forEach(x => x.classList.toggle('on', x === b)); $('#hint').textContent = ''; });
+  $('#qPlus').onclick = () => { sel.q = Math.min(10, sel.q + 1); $('#qVal').textContent = sel.q; };
+  $('#qMinus').onclick = () => { sel.q = Math.max(1, sel.q - 1); $('#qVal').textContent = sel.q; };
+  $('#addBtn').onclick = () => {
+    if (!sel.size) { $('#hint').textContent = p.cat === 'khimar' ? 'اختاري الطول الأول من فضلك' : 'اختاري المقاس الأول من فضلك'; return; }
+    const ex = cart.find(l => l.id === p.id && l.color === sel.color && l.size === sel.size);
+    if (ex) ex.q = Math.min(10, ex.q + sel.q); else cart.push({ id: p.id, color: sel.color, size: sel.size, q: sel.q });
+    saveCart(); toast(`اتضافت «${p.name}» للسلة`);
+  };
+}
+
+const summaryBox = (btn) => `<aside class="summary"><h3>ملخص الطلب</h3>
+  <div class="row"><span>المنتجات (${cartQty()})</span><span class="price">${egp(subtotal())}</span></div>
+  <div class="row"><span>الشحن${order.gov ? ` — ${esc(order.gov)}` : ''}</span><span class="price">${shipFinal() ? egp(shipFinal()) : 'مجاني'}</span></div>
+  <div class="row total"><span>الإجمالي</span><span>${egp(subtotal() + shipFinal())}</span></div>
+  ${subtotal() < CONFIG.shipping.freeOver ? `<p class="small mute">فاضل ${egp(CONFIG.shipping.freeOver - subtotal())} وتاخدي شحن مجاني.</p>` : '<p class="small" style="color:var(--ok)">طلبك عليه شحن مجاني.</p>'}
+  ${btn || ''}</aside>`;
+const lineHTML = (l, i, edit) => { const p = P.find(x => x.id === l.id); if (!p) return ''; return `<div class="line"><a class="ph" href="#p-${p.id}">${art(p.cat, C[l.color][1], 0)}</a>
+  <div><h3>${esc(p.name)}</h3><div class="small mute">اللون: ${C[l.color][0]} · ${esc(l.size)}</div><div class="price small">${egp(p.price)}</div>
+  ${edit ? `<button class="rm" data-rm="${i}">حذف</button>` : `<div class="small mute">الكمية: ${l.q}</div>`}</div>
+  ${edit ? `<div class="qty"><button data-inc="${i}" aria-label="زيادة">+</button><span>${l.q}</span><button data-dec="${i}" aria-label="تقليل">−</button></div>` : `<span class="price">${egp(p.price * l.q)}</span>`}</div>`; };
+
+V.cart = () => cart.length ? `<section class="band"><div class="wrap">
+  <ol class="steps"><li class="on">السلة</li><li>بياناتك</li><li>الشحن والدفع</li><li>التأكيد</li></ol>
+  <div class="co"><div><h1 style="font-size:32px">سلة المشتريات</h1>${cart.map((l, i) => lineHTML(l, i, true)).join('')}<p><a href="#shop">← كمّلي تسوّق</a></p></div>
+  ${summaryBox('<a class="btn block" href="#checkout">إتمام الطلب</a>')}</div></div></section>`
+  : `<section class="band"><div class="wrap"><div class="empty"><h2>السلة فاضية</h2><p class="mute">لسه ما اخترتيش حاجة؟ عندنا كولكشن جديد مستنيكي.</p><a class="btn" href="#shop">تسوّقي الآن</a></div></div></section>`;
+function bindCart() {
+  document.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { const l = cart[b.dataset.inc]; l.q = Math.min(10, l.q + 1); saveCart(); route(); });
+  document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { const l = cart[b.dataset.dec]; if (l.q > 1) l.q--; saveCart(); route(); });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { cart.splice(+b.dataset.rm, 1); saveCart(); toast('اتشالت القطعة من السلة'); route(); });
+}
+
+let step = 2;
+V.checkout = () => {
+  if (!cart.length) return V.cart();
+  const st = ['السلة', 'بياناتك', 'الشحن والدفع', 'التأكيد'].map((s, i) => `<li class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}">${s}</li>`).join('');
+  let body = '';
+  if (step === 2) body = `<h1 style="font-size:30px">بياناتك</h1><form class="form" id="f2" novalidate>
+    <label>الاسم بالكامل<input type="text" id="name" autocomplete="name" value="${esc(order.name)}" required></label>
+    <label>رقم الموبايل<input type="tel" id="phone" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(order.phone)}" required></label>
+    <div class="two"><label>المحافظة<select id="gov">${GOVS.map(g => `<option ${g === order.gov ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+    <label>المنطقة / المدينة<input type="text" id="city" value="${esc(order.city)}" required></label></div>
+    <label>العنوان بالتفصيل (الشارع، رقم العمارة، الدور، علامة مميزة)<textarea id="address" rows="3" required>${esc(order.address)}</textarea></label>
+    <label>ملاحظات (اختياري)<textarea id="notes" rows="2">${esc(order.notes)}</textarea></label>
+    <div class="hint" id="err"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">التالي: الشحن والدفع</button><a class="btn ghost" href="#cart">رجوع للسلة</a></div></form>`;
+  if (step === 3) body = `<h1 style="font-size:30px">الشحن والدفع</h1>
+    <p>الشحن لـ <b>${esc(order.gov)}</b>: <span class="price">${shipFee() ? egp(shipFee()) : 'مجاني'}</span> · التوصيل خلال ${['القاهرة', 'الجيزة'].includes(order.gov) ? '2–3' : '3–5'} أيام عمل.</p>
+    <div class="form" id="f3">
+     <label class="radio"><input type="radio" name="pay" value="cod" ${order.pay === 'cod' ? 'checked' : ''}><span><b>الدفع عند الاستلام</b><br><span class="small mute">ادفعي كاش للمندوب لما الطلب يوصلك.</span></span></label>
+     <label class="radio"><input type="radio" name="pay" value="wallet" ${order.pay === 'wallet' ? 'checked' : ''}><span><b>محفظة إلكترونية أو إنستاباي</b><br><span class="small mute">هنبعتلك بيانات التحويل على واتساب بعد تأكيد الطلب.</span></span></label>
+     <label class="radio"><input type="radio" name="pay" value="branch" ${order.pay === 'branch' ? 'checked' : ''}><span><b>استلام من الفرع</b><br><span class="small mute">من فرع مدينة نصر أو الهرم بدون مصاريف شحن.</span></span></label>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="to4">التالي: مراجعة الطلب</button><button class="btn ghost" id="back2">رجوع</button></div></div>`;
+  if (step === 4) body = `<h1 style="font-size:30px">راجعي طلبك</h1>
+    <div class="meta" style="grid-template-columns:auto 1fr"><dt>الاسم</dt><dd>${esc(order.name)}</dd><dt>الموبايل</dt><dd dir="ltr" style="text-align:right">${esc(order.phone)}</dd><dt>العنوان</dt><dd>${esc(order.gov)} — ${esc(order.city)}، ${esc(order.address)}</dd><dt>الدفع</dt><dd>${payName()}</dd>${order.notes ? `<dt>ملاحظات</dt><dd>${esc(order.notes)}</dd>` : ''}</div>
+    ${cart.map((l, i) => lineHTML(l, i, false)).join('')}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="place">تأكيد الطلب</button><button class="btn ghost" id="back3">تعديل</button></div>`;
+  return `<section class="band"><div class="wrap"><ol class="steps">${st}</ol><div class="co"><div>${body}</div>${summaryBox()}</div></div></section>`;
+};
+const payName = () => ({ cod: 'الدفع عند الاستلام', wallet: 'محفظة إلكترونية / إنستاباي', branch: 'استلام من الفرع' })[order.pay];
+function bindCheckout() {
+  const f2 = $('#f2');
+  if (f2) {
+    $('#gov').onchange = e => { order.gov = e.target.value; store.set('kt-order', order); document.querySelector('.summary').outerHTML = summaryBox(); };
+    f2.onsubmit = e => { e.preventDefault();
+      ['name', 'phone', 'gov', 'city', 'address', 'notes'].forEach(k => order[k] = $('#' + k).value.trim());
+      order.phone = order.phone.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+      const err = !order.name ? 'اكتبي اسمك من فضلك' : !/^01[0125]\d{8}$/.test(order.phone) ? 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015' : !order.city ? 'اكتبي المنطقة' : order.address.length < 8 ? 'اكتبي العنوان بالتفصيل عشان المندوب يوصلك' : '';
+      store.set('kt-order', order);
+      if (err) { $('#err').textContent = err; return; }
+      step = 3; route(); scrollTo(0, 0); };
+  }
+  if ($('#f3')) {
+    document.querySelectorAll('[name=pay]').forEach(r => r.onchange = () => { order.pay = r.value; store.set('kt-order', order); });
+    $('#to4').onclick = () => { step = 4; route(); scrollTo(0, 0); }; $('#back2').onclick = () => { step = 2; route(); };
+  }
+  if ($('#place')) { $('#back3').onclick = () => { step = 2; route(); }; $('#place').onclick = placeOrder; }
+}
+const shipFinal = () => order.pay === 'branch' ? 0 : shipFee();
+function placeOrder() {
+  const no = 'KT-' + Date.now().toString().slice(-6);
+  const lines = cart.map(l => { const p = P.find(x => x.id === l.id); return `• ${p.name} — ${C[l.color][0]} — ${l.size} × ${l.q} = ${egp(p.price * l.q)}`; }).join('\n');
+  const total = subtotal() + shipFinal();
+  const msg = `طلب جديد من موقع خمار وطرحة\nرقم الطلب: ${no}\n\n${lines}\n\nالمنتجات: ${egp(subtotal())}\nالشحن: ${shipFinal() ? egp(shipFinal()) : 'مجاني'}\nالإجمالي: ${egp(total)}\n\nالاسم: ${order.name}\nالموبايل: ${order.phone}\nالعنوان: ${order.gov} — ${order.city}، ${order.address}\nالدفع: ${payName()}${order.notes ? '\nملاحظات: ' + order.notes : ''}`;
+  cart = []; saveCart(); step = 2;
+  $('#app').innerHTML = `<section class="band view"><div class="wrap"><div class="done-card">
+   <h1 style="font-size:34px">شكرًا يا ${esc(order.name.split(' ')[0])}!</h1>
+   <p>رقم طلبك <b dir="ltr">${no}</b> والإجمالي <span class="price">${egp(total)}</span>.</p>
+   <p>آخر خطوة: ابعتي الطلب لنا على واتساب، وفريق خمار وطرحة هيأكده معاكي ويبلغك بميعاد التوصيل.</p>
+   <a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
+   <p class="small mute" style="margin-top:14px">لو الواتساب ما فتحش، كلّمينا على ${CONFIG.phoneDisplay} واذكري رقم الطلب.</p>
+   <a href="#shop">كمّلي تسوّق</a></div></div></section>`;
+  scrollTo(0, 0);
+}
+
+V.about = () => `<section class="band beige"><div class="wrap prose"><h1>عن خمار وطرحة</h1>
+  <p>خمار وطرحة براند مصري متخصص في ملابس المحجبات والزي الشرعي. بدأنا من فكرة بسيطة: إن الحشمة والأناقة يمشوا مع بعض، وإن كل بنت تستاهل قطعة مريحة وشكلها حلو تلبسها كل يوم.</p>
+  <p>بنختار خاماتنا بعناية — كريب، شيفون، كتان، ومودال — وبنهتم بالقصّة الواسعة والطول المناسب، وبنجرّب كل موديل قبل ما ينزل.</p></div></section>
+  <section class="band"><div class="wrap"><div class="branches">
+   <div class="branch"><h3>خامات مختارة</h3><p class="mute">أقمشة ما بتشفّش، مريحة في الحر والبرد، وبتعيش معاكي.</p></div>
+   <div class="branch"><h3>قصّات محتشمة</h3><p class="mute">أطوال واضحة لكل موديل وجداول مقاسات دقيقة عشان تختاري صح.</p></div>
+   <div class="branch"><h3>قريبين منك</h3><p class="mute">فرعين في مدينة نصر والهرم، وتوصيل لكل محافظات مصر.</p></div></div></div></section>`;
+
+V.shipping = () => `<section class="band"><div class="wrap prose"><h1>الشحن وسياسة الطلب</h1>
+  <h2>الشحن والتوصيل</h2><div class="scroll"><table><thead><tr><th>المنطقة</th><th>مدة التوصيل</th><th>مصاريف الشحن</th></tr></thead><tbody>
+  <tr><td>القاهرة والجيزة</td><td>2–3 أيام عمل</td><td>${egp(CONFIG.shipping.cairoGiza)}</td></tr><tr><td>باقي المحافظات</td><td>3–5 أيام عمل</td><td>${egp(CONFIG.shipping.other)}</td></tr>
+  <tr><td>الطلبات فوق ${egp(CONFIG.shipping.freeOver)}</td><td>حسب المنطقة</td><td>مجاني</td></tr><tr><td>استلام من الفرع</td><td>بعد تأكيد الطلب</td><td>مجاني</td></tr></tbody></table></div>
+  <h2 style="margin-top:28px">إزاي تطلبي</h2><ol><li>اختاري القطعة واللون والمقاس أو الطول وأضيفيها للسلة.</li><li>اكتبي بياناتك وعنوانك واختاري طريقة الدفع.</li><li>ابعتي الطلب على واتساب، وهنأكده معاكي خلال ساعات العمل.</li><li>المندوب هيتواصل معاكي قبل التوصيل.</li></ol>
+  <h2>الاستبدال والاسترجاع</h2><ul><li>تقدري تعاينى الطلب قبل الاستلام.</li><li>الاستبدال أو الاسترجاع خلال 14 يوم من الاستلام، بشرط إن القطعة بحالتها الأصلية وبالتيكت.</li><li>مصاريف الشحن في الاستبدال على العميلة، إلا لو فيه عيب صناعة أو غلط مننا.</li><li>النقابات والقطع المعدّلة حسب الطلب لا تُسترجع لأسباب صحية.</li></ul>
+  <p class="small mute">الأسعار والمصاريف المعروضة هنا أمثلة — عدّلها حسب سياسة البراند الفعلية.</p></div></section>`;
+
+V.contact = () => `<section class="band"><div class="wrap"><h1>تواصل معنا</h1><p class="mute">يسعدنا نرد على أي سؤال عن المقاسات أو الخامات أو طلبك.</p>
+  <div class="branches" style="margin:24px 0">${CONFIG.branches.map(b => `<div class="branch"><h3>${esc(b.name)}</h3><p>${esc(b.address)}</p><p class="small mute">${esc(b.hours)}</p><p dir="ltr" style="text-align:right">${esc(b.phone)}</p></div>`).join('')}
+  <div class="branch" style="background:var(--p);color:var(--on-p)"><h3 style="color:inherit">واتساب</h3><p>أسرع طريقة للتواصل والطلب.</p><p dir="ltr" style="text-align:right">${CONFIG.phoneDisplay}</p><a class="btn" style="background:var(--on-p);color:var(--p);border-color:var(--on-p)" href="${waLink('السلام عليكم')}" target="_blank" rel="noopener">راسلينا على واتساب</a></div></div>
+  <h2>ابعتي رسالة</h2><form class="form" id="cf" style="max-width:620px" novalidate>
+  <div class="two"><label>الاسم<input type="text" id="cn"></label><label>رقم الموبايل<input type="tel" id="cp" dir="ltr"></label></div>
+  <label>رسالتك<textarea id="cm" rows="4"></textarea></label><div class="hint" id="cerr"></div><button class="btn" type="submit">جهّزي الرسالة على واتساب</button></form></div></section>`;
+function bindContact() { $('#cf').onsubmit = e => { e.preventDefault(); const n = $('#cn').value.trim(), m = $('#cm').value.trim();
+  if (!n || !m) { $('#cerr').textContent = 'اكتبي اسمك ورسالتك من فضلك'; return; }
+  $('#cerr').innerHTML = `<a class="btn" style="margin-top:6px" target="_blank" rel="noopener" href="${waLink(`رسالة من ${n} (${$('#cp').value.trim()}):\n${m}`)}">افتحي واتساب وابعتي</a>`; }; }
+
+/* ====== التنقل ====== */
+function route() {
+  const h = location.hash.slice(1) || 'home', app = $('#app');
+  document.querySelectorAll('nav.main a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (h.startsWith('shop') ? 'shop' : h)));
+  $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  let html, bind;
+  if (h === 'shop' || h.startsWith('shop-') || h === 'offers') { const c = h.split('-')[1]; F.cat = CATS.some(x => x.id === c) ? c : ''; F.offers = h === 'offers'; html = shopView(); bind = bindShop; }
+  else if (h.startsWith('p-')) { const p = P.find(x => x.id === h.slice(2)); if (p) { html = productView(p); bind = () => bindProduct(p); } }
+  else if (h === 'cart') { html = V.cart(); bind = bindCart; step = 2; }
+  else if (h === 'checkout') { html = V.checkout(); bind = cart.length ? bindCheckout : bindCart; }
+  else if (h === 'contact') { html = V.contact(); bind = bindContact; }
+  else if (V[h]) html = V[h]();
+  if (!html) html = `<section class="band"><div class="wrap"><div class="empty"><h2>الصفحة دي مش موجودة</h2><a class="btn" href="#home">الرئيسية</a></div></div></section>`;
+  app.innerHTML = `<div class="view">${html}</div>`; if (bind) bind();
+}
+let lastHash = location.hash;
+addEventListener('hashchange', () => { route(); if (location.hash !== lastHash) scrollTo(0, 0); lastHash = location.hash; });
+$('#menuBtn').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
+saveCart(); route();
+}
+</script>
+</body>
+</html>
